@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividade — Grandezas Elétricas</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#17263d;--line:#2b3d58;--text:#edf3fb;--muted:#a8b8cc;--accent:#35b6a3;--accent2:#1d8f80;--warn:#ffca70}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:linear-gradient(145deg,#09111e,#101d30 65%,#0b1727);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif;user-select:none;-webkit-user-select:none}
+header{position:sticky;top:0;z-index:5;background:#0b1422f2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);padding:13px 20px}
+.top{max-width:1050px;margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.9rem;color:#8ce2d6}
+.status{font-size:.82rem;color:var(--muted)}
+main{max-width:1050px;margin:34px auto;padding:0 18px 60px}
+.hero,.panel,.question{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0003}
+.hero{padding:30px;margin-bottom:20px}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:8px 0 12px}
+h2{font-size:1.25rem;margin:0 0 12px}
+p{margin:8px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+label{display:block;color:#dce8f6;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #405573;background:#0c1727;color:white;font-size:1rem;user-select:text}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+button{border:0;border-radius:10px;padding:12px 18px;background:var(--accent);color:#06231f;font-weight:800;font-size:.95rem;cursor:pointer}
+button:hover{background:#62d2c2}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#263b57;color:#e8f2ff}
+.secondary:hover{background:#344e70}
+.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:20px}
+.panel{padding:22px;margin-top:18px}
+.notice{border-left:4px solid var(--warn);padding:10px 14px;background:#2c261a;border-radius:8px;color:#f7dfb7;margin-top:18px;font-size:.9rem}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:14px}
+.rules div{color:#c5d2e2;font-size:.92rem}
+.rules div:before{content:"✓";color:var(--accent);font-weight:900;margin-right:8px}
+.progress-wrap{height:8px;background:#263750;border-radius:99px;overflow:hidden;margin:14px 0 20px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#70e0cf);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.86rem}
+.question{padding:clamp(22px,4vw,38px);min-height:330px;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;padding:5px 10px;border-radius:99px;background:#173d43;color:#8de4d7;font-size:.78rem;font-weight:800;letter-spacing:.05em;width:max-content}
+.qnumber{font-size:.9rem;color:var(--muted);margin:16px 0 8px}
+.qtext{font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.55;color:#f4f7fc;font-weight:600}
+.subtext{font-size:.95rem;color:var(--muted);margin-top:16px}
+#activity{display:none}
+#done{display:none;text-align:center;padding:42px 24px}
+#warning{display:none;background:#4a2e17;border:1px solid #9c6a2d;color:#ffe0ad;padding:12px 16px;border-radius:10px;margin:12px 0}
+footer{text-align:center;color:#7f91a8;font-size:.8rem;padding:22px;border-top:1px solid var(--line)}
+@media(max-width:650px){.grid,.rules{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{padding:22px}.actions{flex-wrap:wrap}.actions button{flex:1}}
+@media print{header,.actions,.progress-wrap,.meta{display:none!important}body{background:white;color:black}.question,.hero{box-shadow:none;background:white;color:black;border:1px solid #aaa}.qtext,p{color:black}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">JÉFFERSON AZEVEDO | ATIVIDADE TÉCNICA</div>
+    <div class="status" id="headerStatus">Aguardando identificação do estudante</div>
+  </div>
+</header>
+<main>
+<section class="hero" id="intro">
+  <div class="eyebrow">Eletrotécnica • Fundamentos de eletricidade</div>
+  <h1>Cálculo de grandezas elétricas</h1>
+  <p>Atividade avaliativa composta por 30 questões de cálculo e 2 estudos de caso. Leia atentamente cada situação, identifique os dados fornecidos, selecione a relação matemática adequada e desenvolva os cálculos no caderno.</p>
+  <div class="grid">
+    <div><label for="student">Nome completo</label><input id="student" type="text" maxlength="100" placeholder="Digite seu nome completo" autocomplete="off"></div>
+    <div><label for="registration">Número de matrícula</label><input id="registration" type="text" maxlength="30" placeholder="Digite sua matrícula" autocomplete="off"></div>
+  </div>
+  <div class="panel">
+    <h2>Orientações para realização</h2>
+    <div class="rules">
+      <div>Resolva as questões no caderno, com cálculos e unidades.</div>
+      <div>Apresente a fórmula utilizada e a substituição dos valores.</div>
+      <div>Utilize: V (volt), A (ampère), W (watt) e Ω (ohm).</div>
+      <div>Considere circuitos resistivos e valores ideais, salvo indicação contrária.</div>
+      <div>Não utilize calculadoras com resolução automática de exercícios.</div>
+      <div>Revise os resultados e confira a coerência das unidades.</div>
+    </div>
+    <div class="notice"><strong>Integridade acadêmica:</strong> durante a aplicação, mantenha esta página aberta e não alterne para outros sites ou aplicativos. A página registra localmente a quantidade de vezes em que perde o foco, mas não consegue impedir completamente o uso de outro dispositivo, capturas de tela ou pesquisas externas.</div>
+  </div>
+  <div class="actions"><span class="status">32 itens • 30 cálculos + 2 estudos de caso</span><button id="startBtn" onclick="startActivity()">INICIAR ATIVIDADE</button></div>
+</section>
+
+<section id="activity">
+  <div class="meta"><span id="studentLabel"></span><span id="counter">Questão 1 de 32</span></div>
+  <div class="progress-wrap"><div id="progress"></div></div>
+  <div id="warning"></div>
+  <article class="question">
+    <span class="tag" id="kind">CÁLCULO</span>
+    <div class="qnumber" id="qnumber">QUESTÃO 01</div>
+    <div class="qtext" id="qtext"></div>
+    <div class="subtext" id="qhint">Registre o desenvolvimento completo no caderno. Não há campo de resposta nesta página.</div>
+  </article>
+  <div class="actions">
+    <button class="secondary" id="prevBtn" onclick="move(-1)" disabled>ANTERIOR</button>
+    <button id="nextBtn" onclick="move(1)">PRÓXIMA QUESTÃO</button>
+  </div>
+</section>
+
+<section class="hero" id="done">
+  <div class="eyebrow">Atividade concluída</div>
+  <h1>Você chegou ao final!</h1>
+  <p id="doneText"></p>
+  <p>Confira se os 30 cálculos e os 2 estudos de caso foram desenvolvidos no caderno, com fórmulas, substituição dos dados, resultados e unidades de medida. Siga a orientação do professor para a entrega.</p>
+</section>
+</main>
+<footer>JÉFFERSON AZEVEDO • MATERIAL DIDÁTICO</footer>
+<script>
+const questions = [
+["CÁLCULO","Uma resistência elétrica de 12 Ω é ligada a uma fonte de 24 V. Calcule a corrente elétrica que percorre o resistor."],
+["CÁLCULO","Um equipamento opera com tensão de 127 V e corrente de 8 A. Determine a potência elétrica consumida."],
+["CÁLCULO","Um chuveiro elétrico apresenta potência de 5.500 W quando ligado a 220 V. Calcule a corrente elétrica solicitada pelo equipamento."],
+["CÁLCULO","Em um circuito, circula uma corrente de 3 A por um resistor de 40 Ω. Determine a tensão aplicada aos terminais do resistor."],
+["CÁLCULO","Uma lâmpada de 100 W é alimentada por 127 V. Considerando comportamento resistivo, determine a resistência elétrica equivalente durante o funcionamento."],
+["CÁLCULO","Um ferro elétrico ligado a 127 V consome corrente de 10 A. Calcule sua potência elétrica."],
+["CÁLCULO","Um resistor de 150 Ω é percorrido por uma corrente de 0,4 A. Determine a tensão elétrica sobre ele."],
+["CÁLCULO","Um motor monofásico simplificado consome 1.100 W em uma alimentação de 220 V. Considerando fator de potência unitário, calcule a corrente."],
+["CÁLCULO","Um circuito apresenta tensão de 12 V e corrente de 0,5 A. Calcule a resistência elétrica equivalente."],
+["CÁLCULO","Um aquecedor possui resistência de 44 Ω e está conectado a uma fonte de 220 V. Determine a corrente elétrica."],
+["CÁLCULO","Um aparelho de 600 W é alimentado por 120 V. Calcule a corrente elétrica de funcionamento."],
+["CÁLCULO","Uma resistência é percorrida por 2,5 A e dissipa 250 W. Determine a tensão aplicada."],
+["CÁLCULO","Um resistor de 8 Ω está submetido a uma tensão de 16 V. Calcule a potência dissipada."],
+["CÁLCULO","Uma fonte de 24 V alimenta um componente que consome 2 A. Determine a resistência elétrica do componente."],
+["CÁLCULO","Um equipamento apresenta potência de 1.500 W e corrente de 12,5 A. Determine a tensão de alimentação."],
+["CÁLCULO","Uma lâmpada resistiva opera em 220 V e apresenta resistência de 484 Ω. Calcule a corrente elétrica."],
+["CÁLCULO","Um resistor de 20 Ω dissipa 180 W. Determine a corrente elétrica que o atravessa."],
+["CÁLCULO","Um equipamento conectado a 127 V consome 4,5 A. Calcule a potência elétrica."],
+["CÁLCULO","Uma carga resistiva consome 5 A quando submetida a 50 V. Determine sua resistência."],
+["CÁLCULO","Um resistor de 75 Ω é percorrido por 0,8 A. Calcule a potência dissipada por ele."],
+["CÁLCULO","Um forno elétrico possui potência de 2.200 W e é alimentado em 220 V. Determine a corrente elétrica."],
+["CÁLCULO","Um componente apresenta resistência de 30 Ω e dissipa 270 W. Determine a tensão aplicada."],
+["CÁLCULO","Uma fonte de 48 V alimenta uma carga resistiva de 16 Ω. Calcule a potência consumida pela carga."],
+["CÁLCULO","Um equipamento apresenta potência de 900 W quando submetido a 180 V. Determine sua resistência elétrica equivalente."],
+["CÁLCULO","Uma corrente de 0,25 A percorre um resistor de 360 Ω. Determine a tensão e a potência dissipada."],
+["CÁLCULO","Uma máquina possui potência elétrica de 3.300 W e opera em 220 V. Calcule a corrente nominal, considerando fator de potência unitário."],
+["CÁLCULO","Um resistor de 10 Ω está ligado a uma fonte de 5 V. Determine a corrente e a potência elétrica dissipada."],
+["CÁLCULO","Um equipamento de 750 W funciona em 125 V. Determine a corrente e a resistência elétrica equivalente."],
+["CÁLCULO","Uma carga resistiva é percorrida por 6 A e apresenta resistência de 18 Ω. Calcule a tensão e a potência."],
+["CÁLCULO","Um dispositivo consome 2.400 W em uma rede de 240 V. Determine a corrente elétrica e a resistência equivalente."],
+["ESTUDO DE CASO 1","Uma pequena oficina de manutenção instalou uma bancada de testes alimentada em 220 V. Nessa bancada será ligado um aquecedor resistivo de 2.000 W e, em outro momento, uma ferramenta resistiva de 1.100 W. Para cada equipamento, determine a corrente de funcionamento e a resistência elétrica equivalente. Em seguida, calcule a potência total quando os dois equipamentos forem ligados simultaneamente em circuitos independentes da mesma alimentação. Explique por que a corrente total exigida da instalação aumenta e indique quais grandezas devem ser verificadas antes de dimensionar os condutores e a proteção. Considere fator de potência unitário e cargas resistivas."],
+["ESTUDO DE CASO 2","Uma equipe de manutenção foi chamada para analisar um circuito de iluminação de uma área de produção. A alimentação disponível é de 127 V. O circuito possui 8 lâmpadas incandescentes de 100 W cada, ligadas em paralelo. Determine a potência total instalada, a corrente total do circuito e a resistência equivalente do conjunto. Depois, considere que quatro lâmpadas foram substituídas por modelos resistivos de 60 W, mantendo as outras quatro de 100 W. Recalcule a potência total e a corrente solicitada. Compare os dois cenários e explique, com base nos cálculos, o efeito da redução de potência das lâmpadas sobre a corrente do circuito. Considere tensão constante de 127 V e fator de potência unitário."]
+];
+let current = 0, departures = 0, started = false, entryRecord = '';
+function generateEntryRecord(){
+  const now = new Date();
+  const date = now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const unique = (Date.now().toString().slice(-6) + Math.floor(Math.random()*1000).toString().padStart(3,'0'));
+  return 'REG-'+date+'-'+unique;
+}
+const $ = id => document.getElementById(id);
+function startActivity(){
+  const name=$('student').value.trim(), reg=$('registration').value.trim();
+  if(!name || !reg){alert('Preencha o nome completo e a matrícula para iniciar.');return;}
+  started=true;
+  entryRecord=generateEntryRecord();
+  $('intro').style.display='none'; $('activity').style.display='block';
+  $('studentLabel').textContent='ESTUDANTE: '+name+' • MATRÍCULA: '+reg+' • REGISTRO DE ENTRADA: '+entryRecord;
+  $('headerStatus').textContent='Registro: '+entryRecord;
+  render();
+}
+function render(){
+  const q=questions[current], isCase=q[0]==='ESTUDO DE CASO';
+  $('kind').textContent=q[0]; $('qnumber').textContent=(isCase?'ESTUDO DE CASO ':'QUESTÃO ')+String(current+1).padStart(2,'0');
+  $('qtext').textContent=q[1];
+  $('counter').textContent='Item '+(current+1)+' de '+questions.length;
+  $('progress').style.width=((current+1)/questions.length*100)+'%';
+  $('prevBtn').disabled=current===0;
+  $('nextBtn').textContent=current===questions.length-1?'FINALIZAR':'PRÓXIMA QUESTÃO';
+  $('qhint').textContent=isCase?'Analise todas as informações e desenvolva cada solicitação no caderno.':'Registre o desenvolvimento completo no caderno, incluindo fórmula, cálculo e unidade.';
+}
+function move(delta){
+  const next=current+delta;
+  if(next<0)return;
+  if(next>=questions.length){
+    $('activity').style.display='none'; $('done').style.display='block';
+    $('doneText').textContent='Estudante: '+$('student').value.trim()+' • Matrícula: '+$('registration').value.trim()+' • Registro de entrada: '+entryRecord;
+    $('headerStatus').textContent='Registro: '+entryRecord+' • Atividade finalizada';
+    return;
+  }
+  current=next; render();
+}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>{e.preventDefault();});
+document.addEventListener('cut',e=>{e.preventDefault();});
+document.addEventListener('paste',e=>{if(!e.target.matches('input'))e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','x','v','u','s','p','a'].includes(k)){e.preventDefault();return;}
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();}
+});
+document.addEventListener('visibilitychange',()=>{
+  if(started && document.hidden){
+    departures++;
+    $('warning').style.display='block';
+    $('warning').textContent='Atenção: esta página perdeu o foco '+departures+' vez(es). A ocorrência foi registrada nesta sessão. Retorne à atividade.';
+  }
+});
+window.addEventListener('blur',()=>{
+  if(started){
+    // A contagem principal é feita por visibilitychange para evitar duplicidade.
+  }
+});
+</script>
+</body>
+</html>
